@@ -86,6 +86,7 @@ os="$(uname -s)"
 case "$os" in
   Linux) platform="linux" ;;
   Darwin) platform="darwin" ;;
+  MINGW* | MSYS* | CYGWIN*) die "on Windows use install.ps1 from PowerShell: irm https://raw.githubusercontent.com/$REPO/main/cyborg-cli/install.ps1 | iex" ;;
   *) die "unsupported OS: $os" ;;
 esac
 machine="$(uname -m)"
@@ -551,4 +552,4 @@ step "  3. $restart_hint   # the relay is resolved at boot"
 step "  4. cyborg daemon doctor       # verify: online + claimed"
 printf '\n'
 step "Until it is claimed the daemon runs, but does NOT appear in any workspace."
-step "Full guide: https://docs.cyborg7.com/how-to/add-a-daemon/"
+step "Full guide: https://cyborg7.com/docs/how-to/add-a-daemon/"
